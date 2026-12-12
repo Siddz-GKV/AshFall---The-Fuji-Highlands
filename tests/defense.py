@@ -1,0 +1,28 @@
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1100,'height':700})
+    page.goto('http://127.0.0.1:3000')
+    page.locator('#chapterPlay').click()
+    page.evaluate("s.form='Stormstep';beginDuel();s.enemies[0].x=s.x+1.5;s.enemies[0].y=s.y")
+    page.keyboard.press('r')
+    assert page.evaluate('lockTarget===s.enemies[0]')
+    def swing(heavy):
+        page.evaluate("""heavy=>{const e=s.enemies[0];e.windup=.01;e.reach=3.2;e.heavy=heavy;duelTick(.02)}""",heavy)
+    page.keyboard.down('g')
+    swing(False)
+    assert page.evaluate('s.hp===100')
+    swing(True)
+    assert page.evaluate('s.hp===78')
+    page.keyboard.up('g')
+    page.evaluate('s.enemies[0].windup=.6')
+    page.keyboard.down('a');page.keyboard.press('Shift');page.keyboard.up('a')
+    swing(True)
+    assert page.evaluate('s.hp===78 && rollWait>0')
+    page.wait_for_timeout(450)
+    assert page.evaluate('s.y<19.1 && rollTime===0')
+    page.keyboard.press('r')
+    assert page.evaluate('lockTarget===null')
+    print('Desktop R/G/Shift passed: lock toggle, frontal block, heavy guard break, directional dodge and recovery.')
+    browser.close()

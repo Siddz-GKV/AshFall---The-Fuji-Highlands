@@ -1,0 +1,13 @@
+.openai/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+dist/server/
+node_modules/
+*.pem
+*.key
+credentials*.json
+service-account*.json
+*.log

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashfall-rift-chronicles.handyclock16384.chatgpt.site/sitemap.xml
